@@ -1,0 +1,28 @@
+---
+description: APIdex project context, architecture, and layout
+alwaysApply: true
+---
+
+# APIdex (ntnx-api-drift)
+
+AI-powered API documentation drift: detect drift from PR code changes, generate OpenAPI updates via AI, review in the web UI, and create PRs.
+
+## Tech Stack
+
+- **Backend**: Go 1.21+, Gin, PostgreSQL; module `github.com/ntnx/apidex`
+- **Frontend**: React, TypeScript, Vite, react-router-dom, axios
+- **Integrations**: GitHub (webhooks, PRs), OpenAI/Anthropic/OpenAI-compatible AI providers
+
+## Layout
+
+- `cmd/server/` — server entrypoint
+- `internal/` — api, analyzer (parsers: go, java, nodejs, python), ai, db, diff, github, webhooks
+- `config/` — app config
+- `migrations/` — SQL migrations (golang-migrate)
+- `web/` — React app (src/pages, src/components, src/services)
+
+## Conventions
+
+- Backend: inject dependencies (e.g. `*db.DBRepository`), use Gin for HTTP, return JSON with appropriate status codes.
+- Frontend: call `/api/v1` via `web/src/services/api.ts`; use React Router routes `/`, `/drift`, `/settings`.
+- Parsers in `internal/analyzer/parsers/` implement framework detection and endpoint extraction from diffs; follow existing patterns (e.g. `*Parser`, `ExtractEndpoints`, `DetectFramework`).

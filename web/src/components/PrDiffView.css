@@ -1,0 +1,145 @@
+.pr-diff-view {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+  background: #f6f8fa;
+}
+
+.pr-diff-view.empty {
+  padding: 1rem;
+  color: #57606a;
+  white-space: pre-wrap;
+}
+
+.pr-diff-file {
+  margin-bottom: 0;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.pr-diff-file:last-child {
+  border-bottom: none;
+}
+
+.pr-diff-file-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  color: #24292f;
+  background: #f6f8fa;
+  border: none;
+  border-bottom: 1px solid #d0d7de;
+  word-break: break-all;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pr-diff-file-header:hover {
+  background: #eaeef2;
+}
+
+.pr-diff-file-toggle {
+  flex-shrink: 0;
+  font-size: 0.7em;
+  color: #57606a;
+}
+
+.pr-diff-file-path {
+  flex: 1;
+  min-width: 0;
+}
+
+.pr-diff-file-body {
+  background: #ffffff;
+}
+
+.pr-diff-line {
+  display: flex;
+  min-height: 1.5em;
+  padding: 0 1rem;
+}
+
+.pr-diff-line-prefix {
+  flex-shrink: 0;
+  width: 2em;
+  padding-right: 0.75rem;
+  text-align: right;
+  user-select: none;
+  color: #57606a;
+}
+
+.pr-diff-line-content {
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+/* Context (unchanged) */
+.pr-diff-line-context .pr-diff-line-prefix {
+  color: #57606a;
+}
+
+.pr-diff-line-context .pr-diff-line-content {
+  color: #24292f;
+}
+
+/* Hunk header @@ -1,3 +1,4 @@ */
+.pr-diff-line-hunk {
+  background: #f0f4ff;
+}
+
+.pr-diff-line-hunk .pr-diff-line-prefix {
+  color: #57606a;
+}
+
+.pr-diff-line-hunk .pr-diff-line-content {
+  color: #24292f;
+}
+
+/* Additions */
+.pr-diff-line-add {
+  background: #e6ffec;
+}
+
+.pr-diff-line-add .pr-diff-line-prefix {
+  color: #1a7f37;
+  font-weight: 500;
+}
+
+.pr-diff-line-add .pr-diff-line-content {
+  color: #24292f;
+}
+
+/* Deletions */
+.pr-diff-line-del {
+  background: #ffebe9;
+}
+
+.pr-diff-line-del .pr-diff-line-prefix {
+  color: #cf222e;
+  font-weight: 500;
+}
+
+.pr-diff-line-del .pr-diff-line-content {
+  color: #24292f;
+}
+
+/* File header lines (--- / +++), keep compact */
+.pr-diff-line-file-header {
+  background: #f6f8fa;
+}
+
+.pr-diff-line-file-header .pr-diff-line-prefix {
+  color: #57606a;
+}
+
+.pr-diff-line-file-header .pr-diff-line-content {
+  color: #57606a;
+  font-style: italic;
+}

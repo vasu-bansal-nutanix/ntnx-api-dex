@@ -1,0 +1,11 @@
+{
+  "name": "ntnx-api-drift",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix web",
+    "dev:web": "npm run dev --prefix web",
+    "build": "npm run build --prefix web",
+    "install:web": "npm install --prefix web"
+  }
+}

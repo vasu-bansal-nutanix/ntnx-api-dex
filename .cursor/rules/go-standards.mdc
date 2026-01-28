@@ -1,0 +1,36 @@
+---
+description: Go backend conventions and patterns
+globs: "**/*.go"
+alwaysApply: false
+---
+
+# Go Conventions
+
+## Structure and Imports
+
+- Use `internal/` packages; import as `github.com/ntnx/apidex/internal/...`.
+- Prefer constructor functions like `NewHandler`, `NewJavaParser()` that return struct pointers.
+
+## HTTP (Gin)
+
+- Handlers take `*gin.Context`; use `c.JSON(status, body)` and return after sending.
+- Validate JSON with `c.ShouldBindJSON(&req)` and respond `http.StatusBadRequest` with `gin.H{"error": err.Error()}` on failure.
+- Use `c.Get("user_id")` for auth when middleware sets it; respond `http.StatusUnauthorized` when missing.
+
+```go
+// ✅ GOOD: check, then use
+if err := c.ShouldBindJSON(&req); err != nil {
+  c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+  return
+}
+```
+
+## Errors and DB
+
+- Propagate errors; in HTTP handlers return `http.StatusInternalServerError` and log when appropriate.
+- Use `*db.DBRepository` for persistence; keep SQL in the repository layer.
+
+## Parsers (`internal/analyzer/parsers/`)
+
+- Each language has a `*Parser` with `DetectFramework(files []string) bool` and `ExtractEndpoints(files []string, diff string) ([]Endpoint, error)`.
+- Reuse shared types from `types.go` (e.g. `Endpoint`, `Parameter`, `Response`). Use regexes on diff lines; focus on added lines (`strings.HasPrefix(line, "+")`) when extracting endpoints.

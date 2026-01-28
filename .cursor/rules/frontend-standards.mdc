@@ -1,0 +1,27 @@
+---
+description: React and TypeScript patterns for the web UI
+globs: "web/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Frontend Conventions
+
+## Stack
+
+- React (functional components), TypeScript, Vite, react-router-dom.
+- API client: `web/src/services/api.ts` (axios instance with baseURL `/api/v1`, auth interceptor). Use its exports for types and endpoints.
+
+## Structure
+
+- Pages under `web/src/pages/`; shared UI under `web/src/components/`.
+- Co-locate `.css` with components (e.g. `Dashboard.css` next to `Dashboard.tsx`). Use semantic class names (e.g. `nav-links`, `main-content`).
+
+## Patterns
+
+- Prefer function components and `export default` for page/component modules.
+- Use `<Link to="...">` and `<Routes>` / `<Route>` for navigation; keep route list in `App.tsx` (`/`, `/drift`, `/settings`).
+- Type props and state; reuse types from `api.ts` (e.g. `Repository`, `PullRequest`) when calling the backend.
+
+## Styling
+
+- Use class-based styling; avoid inline styles for layout/theme. Keep components and their CSS in the same folder.

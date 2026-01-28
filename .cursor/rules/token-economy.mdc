@@ -1,0 +1,27 @@
+---
+description: Reduce token usage—scope context, cite don't paste, skip redundant work
+alwaysApply: true
+---
+
+# Token economy (project-specific)
+
+## Assume context, don't restate
+
+- **Project layout, stack, and conventions** are in `project-overview.mdc`, `go-standards.mdc`, and `frontend-standards.mdc`. Do not re-paste README or re-explain architecture in replies.
+- **Cite instead of paste:** Prefer `path:startLine-endLine` or “see `internal/api/handlers.go`” over inlining long blocks. Paste only the small snippet needed to discuss or edit.
+
+## Scope reads and search
+
+- **Read only what the task needs.** Prefer `Read(path, offset, limit)` or focused `Grep`/`SemanticSearch` over full-file or repo-wide reads when the change is local.
+- **Skip unless relevant:** `.env`, `go.sum`, `package-lock.json`, `node_modules/`, build artifacts, long migration files. Do not open them for “context” unless the task is about env, deps, or migrations.
+- **Narrow search:** Use `path:` or `target_directories` in search; prefer `internal/`, `web/src/`, or a specific package over `[]`.
+
+## Keep outputs short
+
+- **Summaries:** Use short bullets or a few lines. Avoid multi-paragraph digests when a compact list of files and changes is enough.
+- **Recon:** For small, well-scoped tasks (e.g. one handler, one component), do minimal recon—targeted file read + relevant callers—not a full “scan of the entire repository.”
+- **Plans:** One short list of steps and affected paths is enough unless the user asks for a full plan.
+
+## Edit size
+
+- Prefer **targeted edits** (e.g. `StrReplace` with small `old_string`/`new_string`) over full-file rewrites when only a few lines change. Avoid regenerating entire files to add one field or fix one condition.
